@@ -16,7 +16,6 @@ set clipboard+=unnamedplus
 set statusline=%f\ %m
 set autoindent expandtab tabstop=2 shiftwidth=2
 set showtabline=2
-set pastetoggle=<F8>
 set backspace=indent,eol,start
 set maxmempattern=20000 " for big ones
 " set spell
