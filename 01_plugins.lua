@@ -25,6 +25,31 @@ return {
   -- Linting
   'dense-analysis/ale',
 
+  -- LSP (provides gopls config; enabled below)
+  {
+    'neovim/nvim-lspconfig',
+    config = function()
+      vim.lsp.enable('gopls')
+    end,
+  },
+
+  -- Completion
+  {
+    'saghen/blink.cmp',
+    version = '*',
+    opts = {
+      keymap = {
+        preset = 'default',          -- <C-y> accept, <C-n>/<C-p> + arrows navigate
+        ['<Tab>'] = { 'accept', 'fallback' },
+      },
+      completion = {
+        list = { selection = { preselect = true, auto_insert = false } },
+        documentation = { auto_show = true },
+      },
+      sources = { default = { 'lsp', 'path', 'buffer' } },
+    },
+  },
+
   -- Core dependencies
   'nvim-lua/plenary.nvim',
   'nvim-tree/nvim-web-devicons',
