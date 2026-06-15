@@ -29,7 +29,7 @@ return {
   {
     'neovim/nvim-lspconfig',
     config = function()
-      vim.lsp.enable('gopls')
+      vim.lsp.enable({ 'gopls', 'ruby_lsp' })
     end,
   },
 
