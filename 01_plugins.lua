@@ -11,6 +11,16 @@ return {
   -- Colorscheme
   'eldritch-theme/eldritch.nvim',
 
+  -- Treesitter (richer highlight queries; nvim 0.12 auto-starts the highlighter)
+  {
+    'nvim-treesitter/nvim-treesitter',
+    branch = 'main',
+    build = ':TSUpdate',
+    config = function()
+      require('nvim-treesitter').install({ 'markdown', 'markdown_inline' })
+    end,
+  },
+
   -- Utilities
   'tpope/vim-commentary',
   'vim-airline/vim-airline',
