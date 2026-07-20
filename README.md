@@ -50,8 +50,7 @@ A modular, feature-rich Neovim configuration focused on modern development workf
 - JSON
 - Slim templates
 
-#### AI & Productivity
-- **GitHub Copilot** with toggle function (F12)
+#### Productivity
 - **copy_with_context.nvim** - Copy code with file path context
 - **vim-commentary** - Easy commenting
 - **vim-endwise** - Auto-close structures
@@ -128,7 +127,6 @@ The configuration is organized into modular files:
 - `04_colorscheme.vim` - Theme configuration
 - `05_autocommands.vim` - Auto-commands (filetype detection, whitespace removal)
 - `06_linters.vim` - ALE linter and fixer configuration
-- `07_user_functions.vim` - Custom functions (Copilot toggle)
 - `10_lazygit_fix.lua` - Custom lazygit implementation
 - `09_mappings.vim` - Key mappings and shortcuts
 
@@ -156,9 +154,8 @@ The configuration is organized into modular files:
 - `<leader>cy` - Copy selection with relative path context
 - `<leader>cY` - Copy selection with absolute path context
 
-### Git & AI Tools
+### Git
 - `<F10>` - Open LazyGit
-- `<F12>` - Toggle GitHub Copilot
 
 ### Tab Navigation (macOS Alt+Number)
 - `Alt+1` through `Alt+8` - Jump to tab 1-8
