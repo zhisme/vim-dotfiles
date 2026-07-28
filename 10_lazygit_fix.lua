@@ -1,6 +1,24 @@
 -- Fix for lazygit.nvim blank window issue
 -- This is the working implementation - simple floating window with startinsert
 
+-- Window holding the running lazygit, so bin/lazygit-open can close it
+local lazygit_win = nil
+
+-- Called over RPC by bin/lazygit-open when a file is opened from lazygit
+_G.LazygitEdit = function(file, line)
+  vim.schedule(function()
+    if lazygit_win and vim.api.nvim_win_is_valid(lazygit_win) then
+      vim.api.nvim_win_close(lazygit_win, true)
+      lazygit_win = nil
+    end
+    vim.cmd('edit ' .. vim.fn.fnameescape(file))
+    if line and line > 0 then
+      vim.api.nvim_win_set_cursor(0, { line, 0 })
+    end
+  end)
+  return ''
+end
+
 -- Create a global function that can be called from anywhere
 _G.OpenLazyGit = function()
   -- Calculate window size
@@ -22,12 +40,16 @@ _G.OpenLazyGit = function()
     style = 'minimal',
     border = 'rounded'
   })
+  lazygit_win = win
 
   -- Start lazygit in the buffer
   local job_id = vim.fn.termopen('lazygit', {
     on_exit = function(job_id, exit_code, event_type)
       if vim.api.nvim_win_is_valid(win) then
         vim.api.nvim_win_close(win, true)
+      end
+      if lazygit_win == win then
+        lazygit_win = nil
       end
     end
   })

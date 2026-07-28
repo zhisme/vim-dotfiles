@@ -1,0 +1,12 @@
+#!/bin/sh
+# Open a file from lazygit inside the neovim instance that spawned it.
+# $NVIM is set by neovim for jobs started with termopen().
+
+file=$1
+line=${2:-0}
+
+if [ -z "$NVIM" ]; then
+  exec nvim "+$line" "$file"
+fi
+
+nvim --server "$NVIM" --remote-expr "v:lua.LazygitEdit('$file', $line)" >/dev/null

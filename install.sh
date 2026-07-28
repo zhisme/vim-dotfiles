@@ -43,6 +43,25 @@ if ! [ -f "${nvim_init_file}" ]; then
   cp "${dotfiles_dir}/init.vim" "${nvim_init_file}"
 fi
 
+# ~ install lazygit config so that opening a file lands in the running nvim
+lazygit_dir="${HOME}/Library/Application Support/lazygit"
+if [ "$(uname)" != "Darwin" ]; then
+  lazygit_dir="${XDG_CONFIG_HOME:-$HOME/.config}/lazygit"
+fi
+lazygit_config="${lazygit_dir}/config.yml"
+
+if [ -s "${lazygit_config}" ] && ! grep -q "lazygit-open" "${lazygit_config}"; then
+  echo_warn "Backing up existing lazygit config to ${lazygit_config}.bak"
+  cp "${lazygit_config}" "${lazygit_config}.bak"
+fi
+
+echo_warn "Installing lazygit config: ${lazygit_config}"
+mkdir -p "${lazygit_dir}"
+sed "s|__DOTFILES_DIR__|${dotfiles_dir}|g" \
+  "${dotfiles_dir}/lazygit/config.yml" > "${lazygit_config}"
+chmod +x "${dotfiles_dir}/bin/lazygit-open"
+echo_ok "OK"
+
 # ~ download vim package manager if missing
 test -f $HOME/.vim/autoload/plug.vim || { \
   echo_warn "Installing vim package manager";

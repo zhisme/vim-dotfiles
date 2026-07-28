@@ -1,0 +1,13 @@
+# lazygit config template.
+# install.sh replaces __DOTFILES_DIR__ with the path of this repo and copies
+# the result to "~/Library/Application Support/lazygit/config.yml" (macOS) or
+# "~/.config/lazygit/config.yml" (Linux).
+#
+# Every file-opening action is routed to bin/lazygit-open, which sends the file
+# to the neovim instance that started lazygit instead of the OS default app.
+os:
+  edit: '__DOTFILES_DIR__/bin/lazygit-open "{{filename}}"'
+  editAtLine: '__DOTFILES_DIR__/bin/lazygit-open "{{filename}}" {{line}}'
+  editAtLineAndWait: '__DOTFILES_DIR__/bin/lazygit-open "{{filename}}" {{line}}'
+  openDirInEditor: '__DOTFILES_DIR__/bin/lazygit-open "{{dir}}"'
+  open: '__DOTFILES_DIR__/bin/lazygit-open "{{filename}}"'

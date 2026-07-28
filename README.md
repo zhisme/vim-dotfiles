@@ -129,6 +129,8 @@ The configuration is organized into modular files:
 - `06_linters.vim` - ALE linter and fixer configuration
 - `10_lazygit_fix.lua` - Custom lazygit implementation
 - `09_mappings.vim` - Key mappings and shortcuts
+- `lazygit/config.yml` - lazygit config template (installed by `install.sh`)
+- `bin/lazygit-open` - Opens files picked in lazygit inside the running nvim
 
 ## Key Mappings
 
@@ -156,6 +158,7 @@ The configuration is organized into modular files:
 
 ### Git
 - `<F10>` - Open LazyGit
+- Inside LazyGit: `o` / `e` on a file - open it in the running Neovim (see [LazyGit integration](#lazygit-integration))
 
 ### Tab Navigation (macOS Alt+Number)
 - `Alt+1` through `Alt+8` - Jump to tab 1-8
@@ -186,6 +189,57 @@ The configuration is organized into modular files:
 
 ### Go
 - Configured with gofmt, gopls, and go vet
+
+## LazyGit Integration
+
+`<F10>` opens lazygit in a floating terminal (`10_lazygit_fix.lua`). By default,
+pressing `o` on a file inside lazygit runs `os.open`, which on macOS means the
+system `open` command — files end up in TextEdit. `e` runs `os.edit`, which needs
+`$EDITOR` and would spawn a second, nested Neovim.
+
+Both are redirected to `bin/lazygit-open`, which talks to the Neovim instance
+that spawned lazygit:
+
+- Neovim sets `$NVIM` to its RPC socket for every job started with `termopen()`.
+- `bin/lazygit-open` calls `nvim --server "$NVIM" --remote-expr` on that socket.
+- The expression runs `_G.LazygitEdit(file, line)` from `10_lazygit_fix.lua`,
+  which closes the lazygit float, edits the file, and jumps to the line.
+- Outside a Neovim job (no `$NVIM`), the script falls back to plain `nvim`.
+
+Closing the float kills the lazygit process, so lazygit starts fresh next time.
+
+### Setup on a new machine
+
+`./install.sh` does this automatically. Manual steps if needed:
+
+```bash
+brew install lazygit
+
+# lazygit config location (macOS); Linux uses ~/.config/lazygit
+lazygit --print-config-dir
+
+# render the template with the path to this repo and install it
+mkdir -p "$HOME/Library/Application Support/lazygit"
+sed "s|__DOTFILES_DIR__|$PWD|g" lazygit/config.yml \
+  > "$HOME/Library/Application Support/lazygit/config.yml"
+
+chmod +x bin/lazygit-open
+```
+
+Note: `install.sh` overwrites the lazygit config; an existing one is copied to
+`config.yml.bak` first. Merge back any other lazygit settings by hand.
+
+Verify: open Neovim, press `<F10>`, move to a changed file, press `o`. The float
+should close and the file open in the same Neovim. If nothing happens, check that
+`$NVIM` is set inside the lazygit terminal (`:echo $NVIM` won't work — run
+`echo $NVIM` in a `:terminal` buffer) and that the paths in the lazygit config
+point at this repo.
+
+Known limits:
+
+- Filenames containing a single quote break the `--remote-expr` quoting.
+- `o` in the commits/branches panels means "open in browser" (`os.openLink`) and
+  is left alone.
 
 ## Customization
 
