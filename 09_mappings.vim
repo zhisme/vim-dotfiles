@@ -33,5 +33,6 @@ nnoremap ª :tablast <CR>
 " Grepping/finding
 nnoremap <c-P> <cmd>lua require('fzf-lua').files()<CR>
 nnoremap <c-G> <cmd>lua require('fzf-lua').live_grep({cmd = "git grep --untracked --line-number --column --color=always"})<CR>
+nnoremap <leader>? <cmd>lua require('fzf-lua').keymaps()<CR>
 
 nnoremap <F10> <cmd>lua OpenLazyGit()<CR>
