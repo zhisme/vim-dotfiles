@@ -142,6 +142,22 @@ return {
     },
   },
 
+  -- Markdown preview in browser
+  {
+    'iamcco/markdown-preview.nvim',
+    cmd = { 'MarkdownPreviewToggle', 'MarkdownPreview', 'MarkdownPreviewStop' },
+    ft = { 'markdown' },
+    build = 'cd app && npm install',
+    init = function(plugin)
+      vim.g.mkdp_preview_options = { disable_sync_scroll = 1 }
+      local css = vim.fn.stdpath('cache') .. '/mkdp_highlight.css'
+      local lines = vim.fn.readfile(plugin.dir .. '/app/_static/highlight.css')
+      table.insert(lines, '#page-ctn { max-width: none; }')
+      vim.fn.writefile(lines, css)
+      vim.g.mkdp_highlight_css = css
+    end,
+  },
+
   -- Copy with context
   {
     'zhisme/copy_with_context.nvim',

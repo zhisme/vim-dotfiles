@@ -1,5 +1,6 @@
 nmap <Leader>p :ALEFix<CR>
 map <F2>      :Neotree toggle<cr>
+nmap <F8>     <Plug>MarkdownPreviewToggle
 map <S-Right> :tabn<CR>
 map <S-Left>  :tabp<CR>
 map <C-a> <esc>ggVG<CR>
