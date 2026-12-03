@@ -21,6 +21,12 @@ end
 
 -- Create a global function that can be called from anywhere
 _G.OpenLazyGit = function()
+  if lazygit_win and vim.api.nvim_win_is_valid(lazygit_win) then
+    vim.api.nvim_set_current_win(lazygit_win)
+    vim.cmd('startinsert')
+    return
+  end
+
   -- Calculate window size
   local width = math.floor(vim.o.columns * 0.9)
   local height = math.floor(vim.o.lines * 0.9)
@@ -55,6 +61,13 @@ _G.OpenLazyGit = function()
   })
 
   if job_id > 0 then
+    vim.api.nvim_create_autocmd('WinClosed', {
+      pattern = tostring(win),
+      once = true,
+      callback = function()
+        pcall(vim.fn.jobstop, job_id)
+      end,
+    })
     -- Enter insert mode immediately (this is the key!)
     vim.cmd('startinsert')
   else
